@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover">
     <meta name="theme-color" content="#050814">
     <link rel="manifest" href="manifest.json">
-    <title>ICT டிரேடிங் மாஸ்டர் 3D Pro v26</title>
+    <title>ICT டிரேடிங் மாஸ்டர் 3D Pro v27 (Built-in Canvas Live Chart)</title>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;600;700;800&display=swap');
         :root {
@@ -13,7 +13,6 @@
             --card-bottom: rgba(11, 16, 32, 0.98);
             --accent-gold: #f59e0b;
             --accent-cyan: #06b6d4;
-            --accent-purple: #a855f7;
             --bull-green: #10b981;
             --bear-red: #ef4444;
             --text-main: #f8fafc;
@@ -23,15 +22,15 @@
         }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Noto Sans Tamil', sans-serif; -webkit-tap-highlight-color: transparent; }
         html, body { min-height: 100vh; overflow-x: hidden; background: #030611; color: var(--text-main); }
-        .app-shell { width: 100%; max-width: 1280px; min-height: 100vh; margin: 0 auto; background: linear-gradient(180deg, #070c1b 0%, #050814 100%); padding-bottom: calc(96px + var(--safe-bottom)); }
+        .app-shell { width: 100%; max-width: 1200px; min-height: 100vh; margin: 0 auto; background: linear-gradient(180deg, #070c1b 0%, #050814 100%); padding-bottom: calc(108px + var(--safe-bottom)); }
         header { background: rgba(15,22,42,0.97); padding: calc(11px + var(--safe-top)) 14px 10px; border-bottom: 1px solid rgba(251,191,36,0.35); position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        header h1 { font-size: 1.03rem; font-weight: 800; background: linear-gradient(90deg, #fde047, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        header p { font-size: 0.64rem; color: #cbd5e1; margin-top: 2px; }
+        header h1 { font-size: 1.02rem; font-weight: 800; background: linear-gradient(90deg, #fde047, #38bdf8, #c084fc); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        header p { font-size: 0.63rem; color: #cbd5e1; margin-top: 2px; }
         .lang-toggle-btn { background: rgba(14,165,233,0.28); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.65); padding: 6px 11px; border-radius: 12px; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
         .container { padding: 12px; }
         .section { display: none; }
         .section.active { display: block; }
-        .nav-tabs { display: flex; justify-content: space-around; align-items: center; background: rgba(14,21,39,0.98); position: fixed; bottom: 8px; left: 50%; transform: translateX(-50%); width: calc(100% - 16px); max-width: 470px; padding: 6px 4px; border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; z-index: 100; }
+        .nav-tabs { display: flex; justify-content: space-around; align-items: center; background: rgba(14,21,39,0.98); position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); width: calc(100% - 16px); max-width: 470px; padding: 6px 4px; border: 1px solid rgba(255,255,255,0.18); border-radius: 20px; z-index: 100; box-shadow: 0 10px 26px rgba(0,0,0,0.8); }
         .tab-btn { background: none; border: none; color: var(--text-muted); font-size: 0.66rem; font-weight: 700; display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; padding: 6px 8px; border-radius: 14px; min-width: 68px; min-height: 46px; }
         .tab-btn.active { color: #fde047; background: rgba(245,158,11,0.2); border: 1px solid rgba(251,191,36,0.45); }
         @media (min-width: 960px) {
@@ -39,18 +38,16 @@
             .nav-tabs { position: sticky !important; top: 62px; bottom: auto !important; left: auto !important; transform: none !important; width: 100% !important; max-width: 100% !important; border-radius: 0 !important; justify-content: center !important; gap: 18px; }
             .tab-btn { flex-direction: row !important; gap: 8px !important; padding: 8px 18px !important; font-size: 0.85rem !important; min-height: 40px !important; }
             .chart-dashboard-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 14px; align-items: start; }
-            .tv-wrapper { height: 500px !important; }
             .concepts-grid { display: grid !important; grid-template-columns: repeat(2, 1fr); gap: 14px; }
         }
-        .card-3d { background: linear-gradient(160deg, var(--card-top), var(--card-bottom)); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 13px; margin-bottom: 12px; }
-        .filter-scroll { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
+        .card-3d { background: linear-gradient(160deg, var(--card-top), var(--card-bottom)); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 12px; margin-bottom: 12px; }
+        .filter-scroll { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 7px; margin-bottom: 6px; scrollbar-width: none; }
         .filter-scroll::-webkit-scrollbar { display: none; }
-        .pill-btn { background: #1a243e; border: 1px solid rgba(255,255,255,0.16); color: #cbd5e1; padding: 7px 12px; border-radius: 18px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
+        .pill-btn { background: #1a243e; border: 1px solid rgba(255,255,255,0.16); color: #cbd5e1; padding: 6px 12px; border-radius: 18px; font-size: 0.72rem; font-weight: 700; white-space: nowrap; cursor: pointer; }
         .pill-btn.active { background: linear-gradient(180deg, #fde047, #f59e0b); color: #090d16; }
-        .tv-wrapper { width: 100%; height: 320px; border-radius: 14px; overflow: hidden; border: 1px solid rgba(56,189,248,0.45); background: #0f172a; position: relative; }
-        .tv-scroll-shield { position: absolute; inset: 0; z-index: 20; background: rgba(7,11,20,0.12); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 10px; }
-        .tv-scroll-shield.unlocked { display: none; }
-        .shield-pill { background: rgba(15,23,42,0.94); color: #fde047; border: 1px solid #f59e0b; padding: 6px 14px; border-radius: 18px; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+        .canvas-box { width: 100%; height: 270px; background: #070b14; border: 1px solid rgba(56,189,248,0.45); border-radius: 14px; overflow: hidden; position: relative; }
+        canvas { width: 100%; height: 100%; display: block; }
+        .live-price-tag { position: absolute; top: 8px; left: 10px; background: rgba(15,23,42,0.88); border: 1px solid rgba(56,189,248,0.45); padding: 4px 9px; border-radius: 9px; font-size: 0.73rem; font-weight: 800; color: #38bdf8; }
         .btn-3d { width: 100%; padding: 11px 10px; border: none; border-radius: 14px; background: linear-gradient(180deg, #fde047, #d97706); color: #090d16; font-weight: 800; font-size: 0.82rem; cursor: pointer; box-shadow: 0 4px 0 #92400e; }
         .btn-purple { background: linear-gradient(180deg, #c084fc, #7e22ce); color: white; box-shadow: 0 4px 0 #581c87; }
         .btn-cyan { background: linear-gradient(180deg, #22d3ee, #0284c7); color: #041c2c; box-shadow: 0 4px 0 #075985; }
@@ -92,7 +89,7 @@
     <header>
         <div>
             <h1 id="hdr-title">⚡ ICT டிரேடிங் மாஸ்டர் 3D</h1>
-            <p id="hdr-sub">v26 • Chart + Live News (தமிழ்) + 7-Day ICT Audit</p>
+            <p>v27 • Built-in Canvas Live Chart • Zero-Lag</p>
         </div>
         <button class="lang-toggle-btn" id="btn-lang-toggle" onclick="toggleLanguage()">🌐 தமிழ்</button>
     </header>
@@ -116,49 +113,50 @@
     </div>
 
     <div class="container">
-        <!-- 1. CHART & AI -->
+        <!-- 1. BUILT-IN CANVAS LIVE CHART & AI -->
         <div id="chart-sec" class="section active">
             <div class="chart-dashboard-grid">
                 <div class="card-3d" style="padding:10px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; font-size:0.73rem;">
-                        <span style="font-weight:700; color:#f59e0b;">📈 <span id="lbl-chart-hdr">சார்ட்</span> (<b id="selected-chart-label" style="color:#fde047;">XAU/USD</b>)</span>
-                        <div style="display:flex; gap:5px;">
-                            <button id="btn-chart-engine" onclick="toggleChartEngine()" style="background:rgba(56,189,248,0.2); color:#7dd3fc; border:1px solid #38bdf8; padding:3px 7px; border-radius:8px; font-size:0.65rem; font-weight:800;">⚡ Fast Chart</button>
-                            <button id="btn-chart-lock" onclick="toggleChartScrollLock()" style="background:rgba(245,158,11,0.2); color:#fbbf24; border:1px solid #f59e0b; padding:3px 7px; border-radius:8px; font-size:0.65rem; font-weight:800;">🔓 தொடு</button>
-                        </div>
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px; font-size:0.74rem;">
+                        <span style="font-weight:700; color:#f59e0b;">📊 Canvas Live Chart (<b id="selected-chart-label" style="color:#fde047;">XAU/USD</b>)</span>
+                        <button onclick="refreshCanvasChart()" style="background:rgba(16,185,129,0.2); color:#6ee7b7; border:1px solid #10b981; padding:3px 9px; border-radius:8px; font-size:0.68rem; font-weight:800; cursor:pointer;">🔄 Refresh</button>
                     </div>
                     <div class="filter-scroll">
-                        <button class="pill-btn active" onclick="selectChartMarket('OANDA:XAUUSD','XAU/USD',this)">🥇 XAUUSD</button>
-                        <button class="pill-btn" onclick="selectChartMarket('BINANCE:PAXGUSDT','PAXG',this)">🪙 PAXG</button>
-                        <button class="pill-btn" onclick="selectChartMarket('BINANCE:BTCUSDT','BTC',this)">₿ BTC</button>
-                        <button class="pill-btn" onclick="selectChartMarket('BINANCE:ETHUSDT','ETH',this)">💎 ETH</button>
-                        <button class="pill-btn" onclick="selectChartMarket('FX:EURUSD','EUR/USD',this)">💶 EUR/USD</button>
-                        <button class="pill-btn" onclick="selectChartMarket('FX:GBPUSD','GBP/USD',this)">💷 GBP/USD</button>
+                        <button class="pill-btn active" onclick="selectMarket('XAU/USD', this)">🥇 XAUUSD</button>
+                        <button class="pill-btn" onclick="selectMarket('PAXG', this)">🪙 PAXG</button>
+                        <button class="pill-btn" onclick="selectMarket('BTC', this)">₿ BTC</button>
+                        <button class="pill-btn" onclick="selectMarket('ETH', this)">💎 ETH</button>
+                        <button class="pill-btn" onclick="selectMarket('EUR/USD', this)">💶 EUR/USD</button>
+                        <button class="pill-btn" onclick="selectMarket('GBP/USD', this)">💷 GBP/USD</button>
                     </div>
-                    <div class="tv-wrapper">
-                        <div id="tv-scroll-shield" class="tv-scroll-shield" onclick="toggleChartScrollLock()">
-                            <span class="shield-pill" id="lbl-shield">👆 சார்ட் நகர்த்த இங்கே தொடவும்</span>
-                        </div>
-                        <div id="tv_chart_container" style="width:100%; height:100%;"></div>
+                    <div class="filter-scroll" style="margin-bottom:8px;">
+                        <button class="pill-btn" onclick="selectChartTF('1m', this)">1m</button>
+                        <button class="pill-btn" onclick="selectChartTF('5m', this)">5m</button>
+                        <button class="pill-btn active" onclick="selectChartTF('15m', this)">15m</button>
+                        <button class="pill-btn" onclick="selectChartTF('1h', this)">1H</button>
+                        <button class="pill-btn" onclick="selectChartTF('4h', this)">4H</button>
+                    </div>
+                    <div class="canvas-box">
+                        <div class="live-price-tag" id="canvas-price-tag">Loading...</div>
+                        <canvas id="live-candle-canvas"></canvas>
+                    </div>
+                    <div id="canvas-status" style="font-size:0.68rem; color:#94a3b8; margin-top:6px; display:flex; justify-content:space-between;">
+                        <span>🟢 Bullish • 🔴 Bearish • ⚡ Direct API</span>
+                        <span id="canvas-tf-label">TF: 15m</span>
                     </div>
                 </div>
 
                 <div class="card-3d">
                     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
                         <span id="lbl-ai-ctrl" style="font-size:0.78rem; font-weight:800; color:#38bdf8;">🎯 AI ஆய்வு கட்டுப்பாடு</span>
-                        <select id="chart-analysis-tf" style="width:auto; padding:4px 8px; margin:0; font-size:0.74rem;">
-                            <option value="1m">1m Entry</option>
-                            <option value="5m">5m Entry</option>
-                            <option value="15m" selected>15m Entry</option>
-                        </select>
+                        <span style="font-size:0.72rem; color:#fde047; font-weight:700;" id="ai-tf-badge">Entry: 15m</span>
                     </div>
                     <div class="grid-2">
-                        <button class="btn-3d btn-purple" id="btn-live-ai" onclick="analyzeLiveChartDirect()">⚡ Live Chart AI</button>
-                        <button class="btn-3d btn-cyan" id="btn-weekly-ai" onclick="runWeeklyICTAudit()">📅 7-Day Audit</button>
+                        <button class="btn-3d btn-purple" onclick="analyzeLiveChartDirect()">⚡ Live Chart AI</button>
+                        <button class="btn-3d btn-cyan" onclick="runWeeklyICTAudit()">📅 7-Day Audit</button>
                     </div>
                     <div class="loader" id="ai-loader">⚡ ICT கேண்டில்கள் ஆய்வு செய்யப்படுகின்றன...</div>
 
-                    <!-- Live Analysis Panel -->
                     <div id="live-price-cards" class="price-levels-panel">
                         <div id="live-signal-banner" class="signal-banner"></div>
                         <div id="live-quant-bar" class="quant-bar"></div>
@@ -198,15 +196,14 @@
                         </div>
                     </div>
 
-                    <!-- 1-Week ICT Backtest Audit Panel -->
                     <div id="weekly-audit-panel" class="weekly-panel">
                         <div class="exec-plan-card" style="border-color:#f59e0b;">
-                            <div id="lbl-wk-title" style="font-size:0.84rem; font-weight:800; color:#fde047; margin-bottom:6px;">📅 7-நாள் ICT கேண்டில் ஆய்வு (Backtest)</div>
+                            <div style="font-size:0.84rem; font-weight:800; color:#fde047; margin-bottom:6px;">📅 7-நாள் ICT கேண்டில் ஆய்வு</div>
                             <div id="weekly-summary-bar" class="quant-bar"></div>
-                            <div class="exec-step"><b id="lbl-wk-sw">PWH/PWL & Sweep:</b> <span id="wk-sweep">--</span></div>
-                            <div class="exec-step" style="border-left-color:#10b981;"><b id="lbl-wk-b">Weekly Bias & DOL:</b> <span id="wk-bias">--</span></div>
-                            <div class="exec-step" style="border-left-color:#f59e0b;"><b id="lbl-wk-st">சிறந்த ICT Setups:</b> <span id="wk-setups">--</span></div>
-                            <div class="exec-step" style="border-left-color:#ef4444;"><b id="lbl-wk-w">கவனிக்க வேண்டியவை:</b> <span id="wk-watch">--</span></div>
+                            <div class="exec-step"><b>PWH/PWL & Sweep:</b> <span id="wk-sweep">--</span></div>
+                            <div class="exec-step" style="border-left-color:#10b981;"><b>Weekly Bias & DOL:</b> <span id="wk-bias">--</span></div>
+                            <div class="exec-step" style="border-left-color:#f59e0b;"><b>Best ICT Setups:</b> <span id="wk-setups">--</span></div>
+                            <div class="exec-step" style="border-left-color:#ef4444;"><b>Watchlist:</b> <span id="wk-watch">--</span></div>
                         </div>
                     </div>
 
@@ -215,18 +212,18 @@
             </div>
         </div>
 
-        <!-- 2. LIVE NEWS (WITH TAMIL TRANSLATION) -->
+        <!-- 2. LIVE NEWS -->
         <div id="news-sec" class="section">
             <div class="card-3d" style="border-color:rgba(16,185,129,0.45);">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                    <h3 id="lbl-news-hdr" style="color:#34d399; font-size:0.94rem;">📰 Forex Live News (தமிழ் மொழிபெயர்ப்புடன்)</h3>
+                    <h3 id="lbl-news-hdr" style="color:#34d399; font-size:0.94rem;">📰 Forex Live News (தமிழ்)</h3>
                     <button onclick="fetchLiveForexNews()" style="background:rgba(56,189,248,0.2); color:#7dd3fc; border:1px solid #38bdf8; padding:4px 9px; border-radius:8px; font-size:0.7rem; font-weight:700;">🔄 Refresh</button>
                 </div>
                 <div class="grid-2" style="margin-bottom:8px;">
-                    <button class="btn-3d btn-green" onclick="translateNewsToTamil()">🌐 செய்திகளைத் தமிழில் மொழிபெயர்</button>
-                    <button class="btn-3d btn-cyan" onclick="filterNewsHighOnly()">🔴 High Impact மட்டும்</button>
+                    <button class="btn-3d btn-green" onclick="translateNewsToTamil()">🌐 தமிழில் மொழிபெயர்</button>
+                    <button class="btn-3d btn-cyan" onclick="filterNewsHighOnly()">🔴 High மட்டும்</button>
                 </div>
-                <div class="loader" id="news-loader">⚡ Live News ஏற்றப்படுகிறது / மொழிபெயர்க்கப்படுகிறது...</div>
+                <div class="loader" id="news-loader">⚡ Loading...</div>
                 <div id="news-list-container"><p style="font-size:0.78rem; color:#94a3b8; text-align:center;">⏳ செய்திகள் ஏற்றப்படுகின்றன...</p></div>
             </div>
         </div>
@@ -240,16 +237,16 @@
         <!-- 4. KEYS & RISK -->
         <div id="analyzer-sec" class="section">
             <div class="card-3d">
-                <h3 id="lbl-keys-hdr" style="color:#fde047; margin-bottom:6px; font-size:0.94rem;">🔑 Google Gemini API Key</h3>
+                <h3 style="color:#fde047; margin-bottom:6px; font-size:0.94rem;">🔑 Google Gemini API Key</h3>
                 <input type="password" id="api-key" placeholder="AIzaSy..." onchange="saveKeys()">
-                <p id="lbl-keys-note" style="font-size:0.72rem; color:#94a3b8;">⚠️ கல்வி/பயிற்சி உதவிக்கு மட்டுமே; Demo-வில் சரிபார்க்கவும்.</p>
+                <p style="font-size:0.72rem; color:#94a3b8;">⚠️ கல்வி/பயிற்சி உதவிக்கு மட்டுமே; Demo-வில் சரிபார்க்கவும்.</p>
             </div>
             <div class="card-3d">
-                <h3 id="lbl-risk-hdr" style="color:#38bdf8; margin-bottom:6px; font-size:0.94rem;">🧮 Risk & Lot Calculator</h3>
+                <h3 style="color:#38bdf8; margin-bottom:6px; font-size:0.94rem;">🧮 Risk & Lot Calculator</h3>
                 <input type="number" id="acc-balance" value="1000" placeholder="Balance ($)">
                 <input type="number" id="risk-percent" value="1" step="0.5" placeholder="Risk %">
                 <input type="number" id="sl-pips" value="20" placeholder="SL Pips">
-                <button class="btn-3d" id="btn-calc-risk" onclick="calculateRisk()">கணக்கிடு</button>
+                <button class="btn-3d" onclick="calculateRisk()">கணக்கிடு</button>
                 <div id="risk-output" style="margin-top:8px; font-size:0.8rem; color:#6ee7b7;"></div>
             </div>
         </div>
@@ -262,58 +259,25 @@
     }
 
     let appLang = localStorage.getItem('ict_app_lang') || 'TA';
-    let useIframeChart = true; // Fast direct iframe by default to avoid tv.js spinner hang in WebView
-    let chartUnlocked = false;
-    let currentTvSymbol = 'OANDA:XAUUSD';
-    let activeChartDataSymbol = 'XAU/USD';
+    let activeMarket = 'XAU/USD';
+    let activeTF = '15m';
     let candleCache = {};
     let lastTradeState = { pair: 'XAU/USD', entry: 0, sl: 0, tp1: 0, tp2: 0, tp3: 0 };
     let allNewsEvents = [];
     let showHighOnly = false;
+    let currentCandles = [];
 
     function setElText(id, v) { const e = document.getElementById(id); if (e) e.innerText = v; }
 
-    function applyLanguageUI() {
-        const isTA = appLang === 'TA';
-        setElText('btn-lang-toggle', isTA ? '🌐 தமிழ்' : '🌐 English');
-        setElText('hdr-title', isTA ? '⚡ ICT டிரேடிங் மாஸ்டர் 3D' : '⚡ ICT Trading Master 3D');
-        setElText('nav-chart', isTA ? 'சார்ட் & AI' : 'Chart & AI');
-        setElText('nav-news', isTA ? 'செய்திகள்' : 'Live News');
-        setElText('nav-rules', isTA ? '30 விதிகள்' : '30 Rules');
-        setElText('nav-keys', 'Keys/Risk');
-        setElText('lbl-chart-hdr', isTA ? 'சார்ட்' : 'Chart');
-        setElText('lbl-shield', isTA ? '👆 சார்ட் நகர்த்த இங்கே தொடவும்' : '👆 Tap to interact with chart');
-        setElText('lbl-ai-ctrl', isTA ? '🎯 AI ஆய்வு கட்டுப்பாடு' : '🎯 AI Analysis Controls');
-        setElText('btn-live-ai', isTA ? '⚡ Live Chart AI' : '⚡ Live Chart AI');
-        setElText('btn-weekly-ai', isTA ? '📅 7-Day Audit' : '📅 7-Day Audit');
-        setElText('lbl-wk-title', isTA ? '📅 7-நாள் ICT கேண்டில் ஆய்வு (Backtest)' : '📅 7-Day ICT Candle Audit (Backtest)');
-        setElText('lbl-wk-st', isTA ? 'சிறந்த ICT Setups:' : 'Best ICT Setups:');
-        setElText('lbl-wk-w', isTA ? 'கவனிக்க வேண்டியவை:' : 'Mistakes / Next Watch:');
-        setElText('lbl-news-hdr', isTA ? '📰 Forex Live News (தமிழ்)' : '📰 Forex Live News (IST)');
-        setElText('lbl-keys-hdr', isTA ? '🔑 Google Gemini API Key' : '🔑 Google Gemini API Key');
-        setElText('lbl-keys-note', isTA ? '⚠️ கல்வி/பயிற்சி உதவிக்கு மட்டுமே; Demo-வில் சரிபார்க்கவும்.' : '⚠️ Educational use only; verify in Demo.');
-        setElText('lbl-risk-hdr', isTA ? '🧮 Risk & Lot Calculator' : '🧮 Risk & Lot Calculator');
-        setElText('btn-calc-risk', isTA ? 'கணக்கிடு' : 'Calculate');
+    function toggleLanguage() {
+        appLang = appLang === 'TA' ? 'EN' : 'TA';
+        localStorage.setItem('ict_app_lang', appLang);
+        setElText('btn-lang-toggle', appLang === 'TA' ? '🌐 தமிழ்' : '🌐 English');
+        setElText('nav-chart', appLang === 'TA' ? 'சார்ட் & AI' : 'Chart & AI');
+        setElText('nav-news', appLang === 'TA' ? 'செய்திகள்' : 'Live News');
+        setElText('nav-rules', appLang === 'TA' ? '30 விதிகள்' : '30 Rules');
         filterConcepts();
         renderNewsList();
-    }
-
-    function toggleLanguage() {
-        appLang = (appLang === 'TA') ? 'EN' : 'TA';
-        localStorage.setItem('ict_app_lang', appLang);
-        applyLanguageUI();
-    }
-
-    function toggleChartEngine() {
-        useIframeChart = !useIframeChart;
-        setElText('btn-chart-engine', useIframeChart ? '⚡ Fast Chart' : '🛠 Widget Chart');
-        loadChart(currentTvSymbol);
-    }
-
-    function toggleChartScrollLock() {
-        chartUnlocked = !chartUnlocked;
-        document.getElementById('tv-scroll-shield').classList.toggle('unlocked', chartUnlocked);
-        setElText('btn-chart-lock', chartUnlocked ? '🔒 Scroll' : '🔓 தொடு');
     }
 
     function switchTab(id, btn) {
@@ -321,33 +285,34 @@
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         document.getElementById(id).classList.add('active');
         if (btn) btn.classList.add('active');
+        if (id === 'chart-sec' && currentCandles.length) drawCanvasCandles(currentCandles);
         window.scrollTo(0, 0);
     }
 
     function saveKeys() { const k = document.getElementById('api-key').value.trim(); if (k) localStorage.setItem('gemini_ict_key', k); }
 
-    function selectChartMarket(tv, pair, btn) {
-        currentTvSymbol = tv; activeChartDataSymbol = pair;
+    function selectMarket(pair, btn) {
+        activeMarket = pair;
         setElText('selected-chart-label', pair);
-        document.querySelectorAll('#chart-sec .pill-btn').forEach(b => b.classList.remove('active'));
-        if (btn) btn.classList.add('active');
+        btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
         document.getElementById('live-price-cards').style.display = 'none';
         document.getElementById('weekly-audit-panel').style.display = 'none';
-        loadChart(tv);
+        refreshCanvasChart();
     }
 
-    function loadChart(symbol) {
-        const el = document.getElementById('tv_chart_container');
-        if (!el) return;
-        const encoded = encodeURIComponent(symbol);
-        // Direct lightweight TradingView embed iframe loads reliably inside Android WebView & browsers
-        const src = `https://s.tradingview.com/widgetembed/?symbol=${encoded}&interval=15&theme=dark&style=1&timezone=Asia%2FKolkata&locale=en&hide_side_toolbar=${useIframeChart ? '1' : '0'}&allow_symbol_change=1&saveimage=0&toolbarbg=0f172a`;
-        el.innerHTML = `<iframe src="${src}" style="width:100%;height:100%;border:none;" allowtransparency="true" scrolling="no" allowfullscreen></iframe>`;
+    function selectChartTF(tf, btn) {
+        activeTF = tf;
+        setElText('canvas-tf-label', `TF: ${tf}`);
+        setElText('ai-tf-badge', `Entry: ${tf}`);
+        btn.parentElement.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        refreshCanvasChart();
     }
 
     async function fetchCandlesFast(pair, tf, limitCount) {
         const key = `${pair}_${tf}_${limitCount}`;
-        if (candleCache[key] && (Date.now() - candleCache[key].ts) < 25000) return candleCache[key].data;
+        if (candleCache[key] && (Date.now() - candleCache[key].ts) < 20000) return candleCache[key].data;
         const mapB = { "XAU/USD": "PAXGUSDT", "PAXG": "PAXGUSDT", "BTC": "BTCUSDT", "ETH": "ETHUSDT", "EUR/USD": "EURUSDT", "GBP/USD": "GBPUSDT" };
         const bSym = mapB[pair] || "PAXGUSDT";
         const bInt = tf === "1m" ? "1m" : (tf === "5m" ? "5m" : (tf === "15m" ? "15m" : (tf === "4h" ? "4h" : "1h")));
@@ -371,6 +336,79 @@
         const out2 = j2.Data.Data.map(c => ({ time: new Date(c.time * 1000).toLocaleString('en-IN', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }), open: +c.open, high: +c.high, low: +c.low, close: +c.close }));
         candleCache[key] = { ts: Date.now(), data: out2 };
         return out2;
+    }
+
+    async function refreshCanvasChart() {
+        setElText('canvas-price-tag', 'Loading...');
+        try {
+            const candles = await fetchCandlesFast(activeMarket, activeTF, 45);
+            currentCandles = candles;
+            const last = candles[candles.length - 1];
+            const dec = (activeMarket === 'EUR/USD' || activeMarket === 'GBP/USD') ? 5 : 2;
+            setElText('canvas-price-tag', `${activeMarket}: ${last.close.toFixed(dec)} (${activeTF})`);
+            drawCanvasCandles(candles);
+        } catch (e) {
+            setElText('canvas-price-tag', 'Feed error - Retry');
+        }
+    }
+
+    function drawCanvasCandles(candles) {
+        const canvas = document.getElementById('live-candle-canvas');
+        if (!canvas || !candles.length) return;
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = Math.max(300, rect.width) * dpr;
+        canvas.height = Math.max(220, rect.height) * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        const W = rect.width || 340, H = rect.height || 260;
+        ctx.fillStyle = '#070b14';
+        ctx.fillRect(0, 0, W, H);
+
+        const padT = 36, padB = 18, padL = 8, padR = 54;
+        const chartW = W - padL - padR, chartH = H - padT - padB;
+        const maxP = Math.max(...candles.map(c => c.high));
+        const minP = Math.min(...candles.map(c => c.low));
+        const range = Math.max(maxP - minP, 0.0001);
+        const yOf = (p) => padT + chartH - ((p - minP) / range) * chartH;
+
+        // Grid + price labels
+        ctx.strokeStyle = 'rgba(148,163,184,0.14)';
+        ctx.lineWidth = 1;
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '10px sans-serif';
+        const dec = (activeMarket === 'EUR/USD' || activeMarket === 'GBP/USD') ? 4 : 2;
+        for (let i = 0; i <= 4; i++) {
+            const p = minP + (range * i / 4);
+            const y = yOf(p);
+            ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+            ctx.fillText(p.toFixed(dec), W - padR + 4, y + 3);
+        }
+
+        // Candles
+        const step = chartW / candles.length;
+        const bodyW = Math.max(2, step * 0.62);
+        candles.forEach((c, idx) => {
+            const cx = padL + idx * step + step / 2;
+            const isBull = c.close >= c.open;
+            const color = isBull ? '#10b981' : '#ef4444';
+            ctx.strokeStyle = color;
+            ctx.fillStyle = color;
+            ctx.lineWidth = 1.2;
+            ctx.beginPath(); ctx.moveTo(cx, yOf(c.high)); ctx.lineTo(cx, yOf(c.low)); ctx.stroke();
+            const topY = yOf(Math.max(c.open, c.close));
+            const botY = yOf(Math.min(c.open, c.close));
+            ctx.fillRect(cx - bodyW / 2, topY, bodyW, Math.max(1.5, botY - topY));
+        });
+
+        // Current price line
+        const lastP = candles[candles.length - 1].close;
+        const ly = yOf(lastP);
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#38bdf8';
+        ctx.beginPath(); ctx.moveTo(padL, ly); ctx.lineTo(W - padR, ly); ctx.stroke();
+        ctx.setLineDash([]);
     }
 
     function computeICTMetrics(candles) {
@@ -430,16 +468,15 @@
         document.getElementById('weekly-audit-panel').style.display = 'none';
         document.getElementById('live-price-cards').style.display = 'none';
         loader.style.display = 'block'; out.style.display = 'none';
-        const tf = document.getElementById('chart-analysis-tf').value;
         const langReq = appLang === 'TA' ? 'STRICTLY write ALL text fields in clear Tamil script (தமிழ்).' : 'Write ALL text fields in English.';
         try {
-            const [c4h, c1h, cEnt] = await Promise.all([fetchCandlesFast(activeChartDataSymbol, "4h", 18), fetchCandlesFast(activeChartDataSymbol, "1h", 24), fetchCandlesFast(activeChartDataSymbol, tf, 30)]);
+            const [c1h, cEnt] = await Promise.all([fetchCandlesFast(activeMarket, "1h", 24), fetchCandlesFast(activeMarket, activeTF, 30)]);
             const curr = cEnt[cEnt.length - 1].close;
             const q1 = computeICTMetrics(c1h), qE = computeICTMetrics(cEnt);
-            document.getElementById('live-quant-bar').innerHTML = `<span><b>1H:</b> ${q1.zone}</span><span><b>${tf} Sweep:</b> ${qE.sweep}</span><span><b>Bull FVG:</b> ${qE.bullFvg}</span><span><b>Bear FVG:</b> ${qE.bearFvg}</span>`;
-            const prompt = `ICT Analyst. ${langReq} Market: ${activeChartDataSymbol}, Price: ${curr}, TF: ${tf}, 1H Range: ${q1.low}-${q1.high} (${q1.zone}), Sweep: ${qE.sweep}.
+            document.getElementById('live-quant-bar').innerHTML = `<span><b>1H:</b> ${q1.zone}</span><span><b>${activeTF} Sweep:</b> ${qE.sweep}</span><span><b>Bull FVG:</b> ${qE.bullFvg}</span><span><b>Bear FVG:</b> ${qE.bearFvg}</span>`;
+            const prompt = `ICT Analyst. ${langReq} Market: ${activeMarket}, Price: ${curr}, TF: ${activeTF}, 1H Range: ${q1.low}-${q1.high} (${q1.zone}), Sweep: ${qE.sweep}.
 1H: ${c1h.slice(-12).map(c=>`[${c.time} H:${c.high} L:${c.low} C:${c.close}]`).join(" ")}
-${tf}: ${cEnt.slice(-18).map(c=>`[${c.time} O:${c.open} H:${c.high} L:${c.low} C:${c.close}]`).join(" ")}
+${activeTF}: ${cEnt.slice(-18).map(c=>`[${c.time} O:${c.open} H:${c.high} L:${c.low} C:${c.close}]`).join(" ")}
 Return ONLY valid JSON: {"recommendation":"BUY/SELL/WAIT","confidence_pct":70,"buy_price":"","sell_price":"","stop_loss":"","tp1_price":"","tp2_price":"","tp3_price":"","primary_sell_zone":"","secondary_sell_zone":"","primary_buy_zone":"","secondary_buy_zone":"","dol_1":"","dol_2":"","exec_bias":"","exec_confirmation":"","exec_management":"","exec_invalidation":"","summary_text":""}`;
             const raw = await callGeminiAI(key, prompt);
             loader.style.display = 'none';
@@ -447,7 +484,7 @@ Return ONLY valid JSON: {"recommendation":"BUY/SELL/WAIT","confidence_pct":70,"b
             const rec = (p.recommendation || 'WAIT').toUpperCase();
             const b = document.getElementById('live-signal-banner');
             b.className = "signal-banner " + (rec === 'BUY' ? 'buy' : (rec === 'SELL' ? 'sell' : 'wait'));
-            b.innerText = `📢 ${rec} (${tf}) • ${p.confidence_pct || 70}% • Price: ${curr}`;
+            b.innerText = `📢 ${rec} (${activeTF}) • ${p.confidence_pct || 70}% • Price: ${curr}`;
             setElText('val-buy-price', p.buy_price || '--'); setElText('val-sell-price', p.sell_price || '--'); setElText('val-sl-price', p.stop_loss || '--');
             const entryNum = rec === 'SELL' ? (parseNum(p.sell_price) || curr) : (parseNum(p.buy_price) || curr);
             const slNum = parseNum(p.stop_loss);
@@ -456,9 +493,9 @@ Return ONLY valid JSON: {"recommendation":"BUY/SELL/WAIT","confidence_pct":70,"b
             const tp1 = parseNum(p.tp1_price) || (entryNum + dir * rDist * 1.5);
             const tp2 = parseNum(p.tp2_price) || (entryNum + dir * rDist * 2.5);
             const tp3 = parseNum(p.tp3_price) || (entryNum + dir * rDist * 4.0);
-            const dec = (activeChartDataSymbol === 'EUR/USD' || activeChartDataSymbol === 'GBP/USD') ? 5 : 2;
+            const dec = (activeMarket === 'EUR/USD' || activeMarket === 'GBP/USD') ? 5 : 2;
             setElText('val-tp1-price', tp1.toFixed(dec)); setElText('val-tp2-price', tp2.toFixed(dec)); setElText('val-tp3-price', tp3.toFixed(dec));
-            lastTradeState = { pair: activeChartDataSymbol, entry: entryNum, sl: isNaN(slNum) ? entryNum - dir * rDist : slNum, tp1, tp2, tp3 };
+            lastTradeState = { pair: activeMarket, entry: entryNum, sl: isNaN(slNum) ? entryNum - dir * rDist : slNum, tp1, tp2, tp3 };
             recalcLotProfits();
             setElText('val-pri-sell', p.primary_sell_zone || '--'); setElText('val-sec-sell', p.secondary_sell_zone || '--');
             setElText('val-pri-buy', p.primary_buy_zone || '--'); setElText('val-sec-buy', p.secondary_buy_zone || '--');
@@ -478,108 +515,75 @@ Return ONLY valid JSON: {"recommendation":"BUY/SELL/WAIT","confidence_pct":70,"b
         document.getElementById('live-price-cards').style.display = 'none';
         document.getElementById('weekly-audit-panel').style.display = 'none';
         loader.style.display = 'block'; out.style.display = 'none';
-        const langReq = appLang === 'TA' ? 'STRICTLY write pwh_pwl_sweep, dol_targets, best_setups, and mistakes_and_watchlist in clear Tamil script (தமிழ்).' : 'Write all fields in English.';
+        const langReq = appLang === 'TA' ? 'STRICTLY write all fields in clear Tamil script (தமிழ்).' : 'Write all fields in English.';
         try {
-            const c4h = await fetchCandlesFast(activeChartDataSymbol, "4h", 42);
+            const c4h = await fetchCandlesFast(activeMarket, "4h", 42);
             const wkHigh = Math.max(...c4h.map(c => c.high)), wkLow = Math.min(...c4h.map(c => c.low));
             const openP = c4h[0].open, closeP = c4h[c4h.length - 1].close;
             const compressed = c4h.filter((_, i) => i % 2 === 0).map(c => `[${c.time} O:${c.open} H:${c.high} L:${c.low} C:${c.close}]`).join(" ");
-            const prompt = `ICT Weekly Candle Audit. ${langReq} Pair: ${activeChartDataSymbol}. 7-Day 4H Range: ${wkLow} to ${wkHigh}, Open: ${openP}, Close: ${closeP}.
+            const prompt = `ICT Weekly Candle Audit. ${langReq} Pair: ${activeMarket}. 7-Day 4H Range: ${wkLow} to ${wkHigh}, Open: ${openP}, Close: ${closeP}.
 Compressed 4H Candles: ${compressed}
 Return ONLY valid JSON: {"weekly_bias":"BULLISH/BEARISH/RANGE","pwh_pwl_sweep":"","dol_targets":"","best_setups":"","mistakes_and_watchlist":""}`;
             const raw = await callGeminiAI(key, prompt);
             loader.style.display = 'none';
             const p = JSON.parse(raw.trim().replace(/```json/g,'').replace(/```/g,'').trim());
             document.getElementById('weekly-summary-bar').innerHTML = `<span><b>7D High:</b> ${wkHigh}</span><span><b>7D Low:</b> ${wkLow}</span><span><b>Bias:</b> ${p.weekly_bias || '-'}</span>`;
-            setElText('wk-sweep', p.pwh_pwl_sweep || '--');
-            setElText('wk-bias', p.dol_targets || '--');
-            setElText('wk-setups', p.best_setups || '--');
-            setElText('wk-watch', p.mistakes_and_watchlist || '--');
+            setElText('wk-sweep', p.pwh_pwl_sweep || '--'); setElText('wk-bias', p.dol_targets || '--');
+            setElText('wk-setups', p.best_setups || '--'); setElText('wk-watch', p.mistakes_and_watchlist || '--');
             document.getElementById('weekly-audit-panel').style.display = 'block';
         } catch (e) { loader.style.display = 'none'; out.innerText = "⚠️ " + e.message; out.style.display = 'block'; }
     }
 
-    // ================= LIVE NEWS WITH TAMIL TRANSLATION =================
     async function fetchLiveForexNews() {
-        const loader = document.getElementById('news-loader');
-        loader.style.display = 'block';
+        const loader = document.getElementById('news-loader'); loader.style.display = 'block';
         try {
             const res = await fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json');
-            if (!res.ok) throw new Error();
             const data = await res.json();
             allNewsEvents = data.map(ev => {
                 const d = new Date(ev.date);
-                return {
-                    title: ev.title, title_ta: '', country: ev.country, impact: (ev.impact || 'Low').toUpperCase(),
-                    forecast: ev.forecast || '-', previous: ev.previous || '-',
-                    istTime: d.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }),
-                    istDay: d.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short' })
-                };
+                return { title: ev.title, title_ta: '', country: ev.country, impact: (ev.impact || 'Low').toUpperCase(), forecast: ev.forecast || '-', previous: ev.previous || '-', istTime: d.toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: true }), istDay: d.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'short', day: 'numeric', month: 'short' }) };
             }).filter(e => e.impact === 'HIGH' || e.impact === 'MEDIUM');
         } catch (e) {
             allNewsEvents = [
                 { title: "US Core CPI Inflation Data", title_ta: "அமெரிக்க Core CPI பணவீக்கத் தரவு", country: "USD", impact: "HIGH", forecast: "Live", previous: "-", istTime: "06:00 PM IST", istDay: "NY Session" },
-                { title: "US Non-Farm Payrolls (NFP)", title_ta: "அமெரிக்க வேலைவாய்ப்புத் தரவு (NFP)", country: "USD", impact: "HIGH", forecast: "Live", previous: "-", istTime: "06:00 PM IST", istDay: "Friday" },
-                { title: "FOMC Interest Rate Decision", title_ta: "FOMC வட்டி விகித முடிவு", country: "USD", impact: "HIGH", forecast: "Live", previous: "-", istTime: "11:30 PM IST", istDay: "FOMC Day" }
+                { title: "US Non-Farm Payrolls (NFP)", title_ta: "அமெரிக்க வேலைவாய்ப்புத் தரவு (NFP)", country: "USD", impact: "HIGH", forecast: "Live", previous: "-", istTime: "06:00 PM IST", istDay: "Friday" }
             ];
         }
-        loader.style.display = 'none';
-        renderNewsList();
+        loader.style.display = 'none'; renderNewsList();
     }
-
-    function filterNewsHighOnly() {
-        showHighOnly = !showHighOnly;
-        renderNewsList();
-    }
-
+    function filterNewsHighOnly() { showHighOnly = !showHighOnly; renderNewsList(); }
     function renderNewsList() {
         const c = document.getElementById('news-list-container');
         const list = showHighOnly ? allNewsEvents.filter(e => e.impact === 'HIGH') : allNewsEvents;
         c.innerHTML = list.slice(0, 15).map(ev => {
             const hi = ev.impact === 'HIGH';
             const displayTitle = (appLang === 'TA' && ev.title_ta) ? `${ev.title_ta} (${ev.title})` : ev.title;
-            return `<div class="news-item ${hi ? '' : 'medium'}">
-                <div style="display:flex; justify-content:space-between; margin-bottom:3px;">
-                    <span style="font-size:0.74rem; font-weight:800; color:#38bdf8;">[${ev.country}] ${ev.istDay} • ${ev.istTime}</span>
-                    <span class="news-badge ${hi ? '' : 'med'}">${hi ? '🔴 HIGH' : '🟠 MED'}</span>
-                </div>
-                <div style="font-size:0.8rem; font-weight:700;">${displayTitle}</div>
-                <div style="font-size:0.69rem; color:#94a3b8;">Forecast: ${ev.forecast} | Prev: ${ev.previous}</div>
-            </div>`;
+            return `<div class="news-item ${hi ? '' : 'medium'}"><div style="display:flex; justify-content:space-between; margin-bottom:3px;"><span style="font-size:0.74rem; font-weight:800; color:#38bdf8;">[${ev.country}] ${ev.istDay} • ${ev.istTime}</span><span class="news-badge ${hi ? '' : 'med'}">${hi ? '🔴 HIGH' : '🟠 MED'}</span></div><div style="font-size:0.8rem; font-weight:700;">${displayTitle}</div><div style="font-size:0.69rem; color:#94a3b8;">Forecast: ${ev.forecast} | Prev: ${ev.previous}</div></div>`;
         }).join('') || `<p style="font-size:0.76rem; color:#94a3b8; text-align:center;">No events.</p>`;
     }
-
     async function translateNewsToTamil() {
         const key = document.getElementById('api-key').value.trim();
         if (!key) { alert("⚠️ முதலில் Keys/Risk டேப்பில் Gemini API Key உள்ளிடவும்!"); return; }
-        const loader = document.getElementById('news-loader');
-        loader.style.display = 'block';
+        const loader = document.getElementById('news-loader'); loader.style.display = 'block';
         try {
             const titles = allNewsEvents.slice(0, 12).map(e => e.title);
-            const prompt = `Translate each Forex news headline concisely into Tamil script (தமிழ்). Return ONLY a valid JSON array of strings in the exact same order:\n${JSON.stringify(titles)}`;
-            const raw = await callGeminiAI(key, prompt);
+            const raw = await callGeminiAI(key, `Translate each Forex news headline concisely into Tamil script (தமிழ்). Return ONLY a valid JSON array:\n${JSON.stringify(titles)}`);
             const arr = JSON.parse(raw.trim().replace(/```json/g,'').replace(/```/g,'').trim());
             arr.forEach((ta, i) => { if (allNewsEvents[i]) allNewsEvents[i].title_ta = ta; });
-            appLang = 'TA';
-            renderNewsList();
-        } catch (e) { alert("Translation error: " + e.message); }
+            appLang = 'TA'; renderNewsList();
+        } catch (e) { alert("Error: " + e.message); }
         loader.style.display = 'none';
     }
 
     const svgDiagrams = {"1": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">DAILY BIAS (HTF Draw on Liquidity)</text>\n        <line x1=\"20\" y1=\"32\" x2=\"340\" y2=\"32\" stroke=\"#10b981\" stroke-dasharray=\"4\" stroke-width=\"1.5\"/>\n        <text x=\"215\" y=\"28\" fill=\"#10b981\" font-size=\"9\">PDH / BSL Target (Draw)</text>\n        <line x1=\"20\" y1=\"120\" x2=\"340\" y2=\"120\" stroke=\"#ef4444\" stroke-dasharray=\"4\" stroke-width=\"1.5\"/>\n        <text x=\"25\" y=\"133\" fill=\"#ef4444\" font-size=\"9\">PDL / SSL Swept</text>\n        <polyline points=\"40,85 80,105 110,90 140,128 175,80 210,92 275,35\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n        <circle cx=\"140\" cy=\"128\" r=\"5\" fill=\"#ef4444\"/>\n        <text x=\"150\" y=\"132\" fill=\"#f8fafc\" font-size=\"9\">SSL Sweep -> Bullish Bias</text>\n        <polygon points=\"275,32 269,42 281,42\" fill=\"#10b981\"/>\n    </svg>", "2": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">BOS (Continuation) vs CHoCH (Reversal)</text>\n        <polyline points=\"20,120 60,70 90,95 140,40\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n        <line x1=\"45\" y1=\"70\" x2=\"145\" y2=\"70\" stroke=\"#10b981\" stroke-dasharray=\"3\"/>\n        <text x=\"75\" y=\"65\" fill=\"#10b981\" font-size=\"9\" font-weight=\"bold\">BOS (Close Above)</text>\n        <polyline points=\"140,40 175,85 215,55 265,125\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.5\"/>\n        <line x1=\"160\" y1=\"85\" x2=\"275\" y2=\"85\" stroke=\"#ef4444\" stroke-dasharray=\"3\"/>\n        <text x=\"200\" y=\"97\" fill=\"#ef4444\" font-size=\"9\" font-weight=\"bold\">CHoCH (Reversal)</text>\n    </svg>", "3": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">MARKET STRUCTURE SHIFT (MSS + Displacement)</text>\n        <line x1=\"20\" y1=\"125\" x2=\"180\" y2=\"125\" stroke=\"#ef4444\" stroke-dasharray=\"4\"/>\n        <text x=\"25\" y=\"138\" fill=\"#ef4444\" font-size=\"9\">SSL Liquidity Swept</text>\n        <polyline points=\"30,90 70,115 100,80 135,132\" fill=\"none\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n        <line x1=\"85\" y1=\"80\" x2=\"250\" y2=\"80\" stroke=\"#38bdf8\" stroke-dasharray=\"3\"/>\n        <text x=\"195\" y=\"76\" fill=\"#38bdf8\" font-size=\"9\" font-weight=\"bold\">MSS Break</text>\n        <rect x=\"155\" y=\"65\" width=\"75\" height=\"22\" fill=\"rgba(16,185,129,0.22)\" stroke=\"#10b981\"/>\n        <text x=\"163\" y=\"79\" fill=\"#10b981\" font-size=\"8\">FVG Entry</text>\n        <polyline points=\"135,132 175,45 205,76 280,25\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.8\"/>\n    </svg>", "4": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">CISD (Change in State of Delivery)</text>\n        <rect x=\"65\" y=\"50\" width=\"16\" height=\"28\" fill=\"#ef4444\"/>\n        <rect x=\"90\" y=\"72\" width=\"16\" height=\"32\" fill=\"#ef4444\"/>\n        <rect x=\"115\" y=\"96\" width=\"16\" height=\"30\" fill=\"#ef4444\"/>\n        <line x1=\"55\" y1=\"50\" x2=\"230\" y2=\"50\" stroke=\"#38bdf8\" stroke-width=\"1.5\" stroke-dasharray=\"4\"/>\n        <text x=\"135\" y=\"44\" fill=\"#38bdf8\" font-size=\"9\">Down-Close Series Open</text>\n        <rect x=\"145\" y=\"36\" width=\"18\" height=\"85\" fill=\"#10b981\"/>\n        <text x=\"172\" y=\"72\" fill=\"#10b981\" font-size=\"9\" font-weight=\"bold\">CISD Confirmed!</text>\n        <polyline points=\"163,40 195,50 255,22\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2\"/>\n    </svg>", "5": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">LIQUIDITY SWEEP (BSL & SSL Stop Hunt)</text>\n        <line x1=\"25\" y1=\"45\" x2=\"220\" y2=\"45\" stroke=\"#ef4444\" stroke-width=\"1.5\"/>\n        <text x=\"30\" y=\"39\" fill=\"#ef4444\" font-size=\"9\">$$$ Buy-Side Liquidity (BSL)</text>\n        <polyline points=\"35,105 95,45 130,85 170,45 200,28 245,95 295,130\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n        <circle cx=\"200\" cy=\"28\" r=\"5\" fill=\"#ef4444\"/>\n        <text x=\"210\" y=\"31\" fill=\"#fbbf24\" font-size=\"9\" font-weight=\"bold\">BSL Swept -> Sell!</text>\n    </svg>", "6": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">EQUAL HIGHS (EQH) & EQUAL LOWS (EQL)</text>\n        <line x1=\"30\" y1=\"42\" x2=\"240\" y2=\"42\" stroke=\"#ef4444\" stroke-dasharray=\"4\" stroke-width=\"1.5\"/>\n        <text x=\"35\" y=\"36\" fill=\"#ef4444\" font-size=\"9\">EQH (Double Top = Liquidity Magnet)</text>\n        <polyline points=\"30,95 75,42 115,82 165,42 200,78 230,26 285,115\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.4\"/>\n        <circle cx=\"230\" cy=\"26\" r=\"4\" fill=\"#fbbf24\"/>\n        <text x=\"240\" y=\"29\" fill=\"#10b981\" font-size=\"9\">Sweep & Drop</text>\n    </svg>", "7": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">LIQUIDITY VOID (High Momentum Imbalance)</text>\n        <rect x=\"75\" y=\"35\" width=\"16\" height=\"90\" fill=\"#10b981\"/>\n        <rect x=\"91\" y=\"42\" width=\"150\" height=\"75\" fill=\"rgba(56,189,248,0.14)\" stroke=\"#38bdf8\" stroke-dasharray=\"3\"/>\n        <text x=\"115\" y=\"82\" fill=\"#38bdf8\" font-size=\"10\" font-weight=\"bold\">LIQUIDITY VOID</text>\n        <polyline points=\"91,35 140,55 190,108 250,40\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2.2\"/>\n        <text x=\"195\" y=\"122\" fill=\"#10b981\" font-size=\"9\">Void Filled -> Buy</text>\n    </svg>", "8": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">FAIR VALUE GAP (3-Candle FVG Anatomy)</text>\n        <line x1=\"65\" y1=\"88\" x2=\"65\" y2=\"132\" stroke=\"#10b981\" stroke-width=\"2\"/>\n        <rect x=\"57\" y=\"96\" width=\"16\" height=\"28\" fill=\"#10b981\"/>\n        <text x=\"56\" y=\"143\" fill=\"#94a3b8\" font-size=\"8\">C1</text>\n        <line x1=\"105\" y1=\"36\" x2=\"105\" y2=\"108\" stroke=\"#10b981\" stroke-width=\"2\"/>\n        <rect x=\"97\" y=\"44\" width=\"16\" height=\"56\" fill=\"#10b981\"/>\n        <text x=\"96\" y=\"143\" fill=\"#94a3b8\" font-size=\"8\">C2</text>\n        <line x1=\"145\" y1=\"26\" x2=\"145\" y2=\"62\" stroke=\"#10b981\" stroke-width=\"2\"/>\n        <rect x=\"137\" y=\"32\" width=\"16\" height=\"22\" fill=\"#10b981\"/>\n        <text x=\"136\" y=\"143\" fill=\"#94a3b8\" font-size=\"8\">C3</text>\n        <rect x=\"65\" y=\"62\" width=\"235\" height=\"26\" fill=\"rgba(16,185,129,0.22)\" stroke=\"#10b981\"/>\n        <text x=\"175\" y=\"79\" fill=\"#10b981\" font-size=\"10\" font-weight=\"bold\">Bullish FVG Zone</text>\n        <polyline points=\"153,35 195,74 265,24\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2.4\"/>\n    </svg>", "9": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">INVERSION FVG (IFVG - Failed Gap Reversal)</text>\n        <rect x=\"45\" y=\"62\" width=\"250\" height=\"24\" fill=\"rgba(239,68,68,0.2)\" stroke=\"#ef4444\"/>\n        <text x=\"55\" y=\"77\" fill=\"#ef4444\" font-size=\"9\">Bearish FVG (Broken)</text>\n        <polyline points=\"40,40 80,105 135,42 185,74 255,25\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n        <circle cx=\"185\" cy=\"74\" r=\"5\" fill=\"#10b981\"/>\n        <text x=\"195\" y=\"77\" fill=\"#10b981\" font-size=\"9\" font-weight=\"bold\">IFVG Retest Buy</text>\n    </svg>", "10": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">BALANCED PRICE RANGE (BPR Overlap)</text>\n        <rect x=\"55\" y=\"58\" width=\"230\" height=\"28\" fill=\"rgba(168,85,247,0.28)\" stroke=\"#a855f7\" stroke-width=\"1.5\"/>\n        <text x=\"85\" y=\"76\" fill=\"#e9d5ff\" font-size=\"10\" font-weight=\"bold\">Bearish FVG + Bullish FVG = BPR</text>\n        <polyline points=\"40,35 95,112 150,32 205,72 275,24\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n        <circle cx=\"205\" cy=\"72\" r=\"5\" fill=\"#fbbf24\"/>\n    </svg>", "11": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">ORDER BLOCK (Last Opposite Candle)</text>\n        <rect x=\"65\" y=\"88\" width=\"22\" height=\"34\" fill=\"#ef4444\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/>\n        <rect x=\"65\" y=\"88\" width=\"225\" height=\"34\" fill=\"rgba(245,158,11,0.16)\" stroke=\"#f59e0b\" stroke-dasharray=\"3\"/>\n        <text x=\"105\" y=\"108\" fill=\"#fbbf24\" font-size=\"10\" font-weight=\"bold\">Bullish Order Block Zone</text>\n        <polyline points=\"87,88 125,35 185,95 260,28\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n    </svg>", "12": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">BREAKER BLOCK (Failed OB after Sweep)</text>\n        <rect x=\"85\" y=\"65\" width=\"205\" height=\"22\" fill=\"rgba(6,182,212,0.22)\" stroke=\"#06b6d4\"/>\n        <text x=\"115\" y=\"79\" fill=\"#38bdf8\" font-size=\"9\" font-weight=\"bold\">Bullish Breaker Block</text>\n        <polyline points=\"35,115 85,68 125,128 175,34 220,76 285,25\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.4\"/>\n        <text x=\"112\" y=\"141\" fill=\"#ef4444\" font-size=\"8\">SSL Sweep</text>\n    </svg>", "13": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">MITIGATION BLOCK (No Sweep Failure)</text>\n        <rect x=\"85\" y=\"68\" width=\"200\" height=\"20\" fill=\"rgba(16,185,129,0.2)\" stroke=\"#10b981\"/>\n        <text x=\"120\" y=\"81\" fill=\"#10b981\" font-size=\"9\">Mitigation Block</text>\n        <polyline points=\"35,125 85,72 125,105 175,35 215,78 275,26\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.4\"/>\n        <text x=\"108\" y=\"117\" fill=\"#fbbf24\" font-size=\"8\">Higher Low (No Sweep)</text>\n    </svg>", "14": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">PROPULSION BLOCK (50% Mean Threshold)</text>\n        <rect x=\"45\" y=\"96\" width=\"240\" height=\"24\" fill=\"rgba(245,158,11,0.16)\" stroke=\"#f59e0b\"/>\n        <text x=\"52\" y=\"112\" fill=\"#fbbf24\" font-size=\"8\">Initial OB</text>\n        <rect x=\"135\" y=\"70\" width=\"20\" height=\"32\" fill=\"#ef4444\" stroke=\"#38bdf8\"/>\n        <line x1=\"135\" y1=\"86\" x2=\"275\" y2=\"86\" stroke=\"#38bdf8\" stroke-dasharray=\"3\"/>\n        <text x=\"162\" y=\"82\" fill=\"#38bdf8\" font-size=\"9\">Propulsion 50% Hold</text>\n        <polyline points=\"75,96 110,45 145,100 185,35 225,84 285,22\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.4\"/>\n    </svg>", "15": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">NWOG / NDOG (Weekly & Daily Opening Gap)</text>\n        <rect x=\"40\" y=\"95\" width=\"16\" height=\"30\" fill=\"#10b981\"/>\n        <text x=\"32\" y=\"138\" fill=\"#94a3b8\" font-size=\"8\">Fri Close</text>\n        <rect x=\"56\" y=\"65\" width=\"250\" height=\"30\" fill=\"rgba(56,189,248,0.18)\" stroke=\"#38bdf8\"/>\n        <text x=\"130\" y=\"84\" fill=\"#38bdf8\" font-size=\"10\" font-weight=\"bold\">NWOG / NDOG Magnet</text>\n        <rect x=\"95\" y=\"38\" width=\"16\" height=\"27\" fill=\"#10b981\"/>\n        <text x=\"85\" y=\"33\" fill=\"#94a3b8\" font-size=\"8\">Sun Open</text>\n        <polyline points=\"111,42 165,78 245,28\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2.3\"/>\n    </svg>", "16": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">OPTIMAL TRADE ENTRY (OTE 0.62 - 0.79 Fib)</text>\n        <line x1=\"40\" y1=\"32\" x2=\"310\" y2=\"32\" stroke=\"#94a3b8\" stroke-dasharray=\"3\"/>\n        <text x=\"275\" y=\"28\" fill=\"#94a3b8\" font-size=\"8\">0.0 High</text>\n        <rect x=\"40\" y=\"82\" width=\"270\" height=\"26\" fill=\"rgba(245,158,11,0.25)\" stroke=\"#f59e0b\"/>\n        <text x=\"115\" y=\"99\" fill=\"#fbbf24\" font-size=\"9\" font-weight=\"bold\">OTE Golden Zone (0.705)</text>\n        <line x1=\"40\" y1=\"128\" x2=\"310\" y2=\"128\" stroke=\"#94a3b8\" stroke-dasharray=\"3\"/>\n        <text x=\"275\" y=\"140\" fill=\"#94a3b8\" font-size=\"8\">1.0 Low</text>\n        <polyline points=\"45,128 115,32 185,95 275,24\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n    </svg>", "17": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">POWER OF 3 (AMD: Accumulation-Manipulation-Distribution)</text>\n        <rect x=\"25\" y=\"68\" width=\"90\" height=\"32\" fill=\"rgba(148,163,184,0.2)\" stroke=\"#94a3b8\"/>\n        <text x=\"32\" y=\"63\" fill=\"#94a3b8\" font-size=\"8\">1. Accumulation</text>\n        <polyline points=\"30,84 55,74 80,94 115,82 145,128\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.4\"/>\n        <text x=\"108\" y=\"140\" fill=\"#ef4444\" font-size=\"8\">2. Manipulation</text>\n        <polyline points=\"145,128 245,28\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.8\"/>\n        <text x=\"205\" y=\"55\" fill=\"#10b981\" font-size=\"9\" font-weight=\"bold\">3. Distribution</text>\n    </svg>", "18": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">JUDAS SWING (London Open False Breakout)</text>\n        <rect x=\"25\" y=\"65\" width=\"105\" height=\"35\" fill=\"rgba(56,189,248,0.16)\" stroke=\"#38bdf8\"/>\n        <text x=\"38\" y=\"86\" fill=\"#38bdf8\" font-size=\"9\">Asian Range</text>\n        <polyline points=\"130,85 165,128 205,52 275,24\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n        <circle cx=\"165\" cy=\"128\" r=\"5\" fill=\"#ef4444\"/>\n        <text x=\"135\" y=\"141\" fill=\"#ef4444\" font-size=\"9\" font-weight=\"bold\">Judas Swing Trap!</text>\n    </svg>", "19": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">CRT (Candle Range Theory - Reference Candle)</text>\n        <line x1=\"65\" y1=\"36\" x2=\"65\" y2=\"122\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n        <rect x=\"55\" y=\"48\" width=\"20\" height=\"60\" fill=\"#fbbf24\"/>\n        <line x1=\"55\" y1=\"36\" x2=\"290\" y2=\"36\" stroke=\"#10b981\" stroke-dasharray=\"3\"/>\n        <line x1=\"55\" y1=\"122\" x2=\"290\" y2=\"122\" stroke=\"#ef4444\" stroke-dasharray=\"3\"/>\n        <text x=\"185\" y=\"32\" fill=\"#10b981\" font-size=\"8\">CRT High Target</text>\n        <polyline points=\"75,90 135,134 175,98 255,36\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.4\"/>\n        <text x=\"115\" y=\"144\" fill=\"#ef4444\" font-size=\"8\">CRT Low Sweep</text>\n    </svg>", "20": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">MMXM (Market Maker Buy Model)</text>\n        <rect x=\"25\" y=\"32\" width=\"75\" height=\"24\" fill=\"rgba(148,163,184,0.2)\" stroke=\"#94a3b8\"/>\n        <text x=\"30\" y=\"47\" fill=\"#94a3b8\" font-size=\"8\">Original Cons.</text>\n        <polyline points=\"100,45 135,88 175,128\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.3\"/>\n        <circle cx=\"175\" cy=\"128\" r=\"5\" fill=\"#fbbf24\"/>\n        <text x=\"148\" y=\"142\" fill=\"#fbbf24\" font-size=\"8\">Smart Money Reversal</text>\n        <polyline points=\"175,128 225,82 285,26\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.6\"/>\n        <text x=\"235\" y=\"75\" fill=\"#10b981\" font-size=\"9\">Buy Curve</text>\n    </svg>", "21": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">UNICORN MODEL (Breaker Block + FVG Overlap)</text>\n        <rect x=\"85\" y=\"62\" width=\"210\" height=\"26\" fill=\"rgba(168,85,247,0.28)\" stroke=\"#a855f7\" stroke-width=\"1.5\"/>\n        <text x=\"115\" y=\"79\" fill=\"#f3e8ff\" font-size=\"9\" font-weight=\"bold\">Breaker + FVG = Unicorn</text>\n        <polyline points=\"35,115 85,68 125,130 175,32 215,75 280,22\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n    </svg>", "22": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">SMT DIVERGENCE (Correlated Pairs Crack)</text>\n        <polyline points=\"30,45 90,72 160,88\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"2.4\"/>\n        <text x=\"168\" y=\"90\" fill=\"#ef4444\" font-size=\"9\">Pair 1: Lower Low</text>\n        <polyline points=\"30,95 90,126 160,112\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.4\"/>\n        <text x=\"168\" y=\"116\" fill=\"#10b981\" font-size=\"9\" font-weight=\"bold\">Pair 2: Higher Low (Buy!)</text>\n    </svg>", "23": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">2022 MENTORSHIP MODEL (Sweep -> MSS -> FVG)</text>\n        <polyline points=\"30,85 75,126 135,55 175,86 265,26\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n        <text x=\"48\" y=\"138\" fill=\"#ef4444\" font-size=\"8\">1. SSL Sweep</text>\n        <text x=\"115\" y=\"48\" fill=\"#38bdf8\" font-size=\"8\">2. MSS</text>\n        <circle cx=\"175\" cy=\"86\" r=\"4\" fill=\"#fbbf24\"/>\n        <text x=\"184\" y=\"90\" fill=\"#fbbf24\" font-size=\"8\">3. FVG Entry</text>\n    </svg>", "24": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">SILVER BULLET (1-Hour Time Window FVG)</text>\n        <rect x=\"95\" y=\"30\" width=\"150\" height=\"105\" fill=\"rgba(6,182,212,0.12)\" stroke=\"#06b6d4\" stroke-dasharray=\"4\"/>\n        <text x=\"108\" y=\"44\" fill=\"#38bdf8\" font-size=\"8\">Silver Bullet 1-Hr Window</text>\n        <polyline points=\"45,105 115,122 155,62 185,88 265,35\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n        <text x=\"190\" y=\"92\" fill=\"#fbbf24\" font-size=\"8\">First FVG Entry</text>\n    </svg>", "25": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">ASIAN RANGE & CBDR EXPANSION</text>\n        <rect x=\"25\" y=\"88\" width=\"95\" height=\"24\" fill=\"rgba(148,163,184,0.22)\" stroke=\"#94a3b8\"/>\n        <text x=\"32\" y=\"103\" fill=\"#94a3b8\" font-size=\"8\">Tight Asian Range</text>\n        <line x1=\"25\" y1=\"60\" x2=\"310\" y2=\"60\" stroke=\"#38bdf8\" stroke-dasharray=\"3\"/>\n        <text x=\"235\" y=\"56\" fill=\"#38bdf8\" font-size=\"8\">2x SD Target</text>\n        <line x1=\"25\" y1=\"34\" x2=\"310\" y2=\"34\" stroke=\"#10b981\" stroke-dasharray=\"3\"/>\n        <text x=\"235\" y=\"30\" fill=\"#10b981\" font-size=\"8\">3x SD Target</text>\n        <polyline points=\"120,102 145,125 225,34\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n    </svg>", "26": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#d8b4fe\" font-size=\"11\" font-weight=\"bold\">VENOM MODEL (Opening Range Rapid Sweep)</text>\n        <rect x=\"35\" y=\"64\" width=\"75\" height=\"32\" fill=\"rgba(168,85,247,0.2)\" stroke=\"#a855f7\"/>\n        <text x=\"40\" y=\"83\" fill=\"#e9d5ff\" font-size=\"8\">15m Open Range</text>\n        <polyline points=\"110,80 140,128 180,55 210,76 285,24\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n        <text x=\"145\" y=\"138\" fill=\"#ef4444\" font-size=\"8\">Rapid Venom Sweep</text>\n    </svg>", "27": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#d8b4fe\" font-size=\"11\" font-weight=\"bold\">ENIGMA FVG (Mid-Delivery Stepping Stone)</text>\n        <polyline points=\"35,125 115,75 145,92 245,26\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n        <rect x=\"105\" y=\"74\" width=\"110\" height=\"18\" fill=\"rgba(168,85,247,0.28)\" stroke=\"#a855f7\"/>\n        <text x=\"122\" y=\"86\" fill=\"#f3e8ff\" font-size=\"8\" font-weight=\"bold\">Enigma FVG</text>\n        <text x=\"235\" y=\"22\" fill=\"#fbbf24\" font-size=\"8\">HTF Target</text>\n    </svg>", "28": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#d8b4fe\" font-size=\"11\" font-weight=\"bold\">REAPER IFVG (Instant Gap Engulfing)</text>\n        <rect x=\"65\" y=\"66\" width=\"190\" height=\"22\" fill=\"rgba(239,68,68,0.22)\" stroke=\"#ef4444\"/>\n        <polyline points=\"45,45 95,125 145,42 185,76 265,24\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.6\"/>\n        <text x=\"150\" y=\"38\" fill=\"#10b981\" font-size=\"9\" font-weight=\"bold\">Reaper Break -> Buy</text>\n    </svg>", "29": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#d8b4fe\" font-size=\"11\" font-weight=\"bold\">SUSPENSION BLOCK (FVG Above & Below)</text>\n        <rect x=\"65\" y=\"96\" width=\"16\" height=\"28\" fill=\"#10b981\"/>\n        <rect x=\"95\" y=\"64\" width=\"18\" height=\"20\" fill=\"#ef4444\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/>\n        <rect x=\"125\" y=\"28\" width=\"18\" height=\"24\" fill=\"#10b981\"/>\n        <rect x=\"95\" y=\"64\" width=\"185\" height=\"20\" fill=\"rgba(245,158,11,0.2)\" stroke=\"#f59e0b\" stroke-dasharray=\"3\"/>\n        <text x=\"148\" y=\"77\" fill=\"#fbbf24\" font-size=\"9\" font-weight=\"bold\">Suspension Block</text>\n        <polyline points=\"143,35 195,74 265,24\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2.3\"/>\n    </svg>", "30": "<svg viewBox=\"0 0 360 150\" xmlns=\"http://www.w3.org/2000/svg\" style=\"width:100%;border-radius:10px;background:#090d16;border:1px solid #1e293b;\">\n        <text x=\"12\" y=\"18\" fill=\"#d8b4fe\" font-size=\"11\" font-weight=\"bold\">RDRB (Redelivered Rebalanced Range)</text>\n        <rect x=\"55\" y=\"72\" width=\"245\" height=\"22\" fill=\"rgba(6,182,212,0.2)\" stroke=\"#06b6d4\"/>\n        <polyline points=\"40,120 95,48 135,83 185,42 225,83 285,22\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.5\"/>\n        <text x=\"115\" y=\"106\" fill=\"#94a3b8\" font-size=\"8\">1st Touch</text>\n        <text x=\"205\" y=\"106\" fill=\"#fbbf24\" font-size=\"8\" font-weight=\"bold\">2nd RDRB Touch -> Go!</text>\n    </svg>"};
     const ictConcepts = Array.from({ length: 30 }, (_, i) => ({
-        id: i + 1,
-        title_ta: `${i + 1}. ICT விதி #${i + 1}`,
-        title_en: `${i + 1}. ICT Concept #${i + 1}`,
+        id: i + 1, title_ta: `${i + 1}. ICT விதி #${i + 1}`, title_en: `${i + 1}. ICT Concept #${i + 1}`,
         tag: i < 7 ? "Structure" : (i < 16 ? "PD Array" : "Model"),
         desc_ta: "Liquidity Sweep → MSS/CHoCH → FVG/OB Retest விதியைச் சரிபார்த்து Demo-வில் பயிற்சி செய்யவும்.",
         desc_en: "Verify Liquidity Sweep -> MSS/CHoCH -> FVG/OB retest in Demo."
     }));
-    ictConcepts[0].title_ta = "1. Daily Bias (HTF இலக்கு)"; ictConcepts[0].title_en = "1. Daily Bias";
-    ictConcepts[1].title_ta = "2. BOS vs CHoCH"; ictConcepts[1].title_en = "2. BOS vs CHoCH";
-    ictConcepts[2].title_ta = "3. MSS & Displacement"; ictConcepts[2].title_en = "3. MSS & Displacement";
-    ictConcepts[7].title_ta = "8. Fair Value Gap (FVG)"; ictConcepts[7].title_en = "8. FVG";
-    ictConcepts[10].title_ta = "11. Order Block (OB)"; ictConcepts[10].title_en = "11. Order Block";
+    ictConcepts[0].title_ta = "1. Daily Bias (HTF இலக்கு)"; ictConcepts[1].title_ta = "2. BOS vs CHoCH";
+    ictConcepts[2].title_ta = "3. MSS & Displacement"; ictConcepts[7].title_ta = "8. Fair Value Gap (FVG)"; ictConcepts[10].title_ta = "11. Order Block (OB)";
 
     function renderConcepts(list) {
         document.getElementById('concepts-list').innerHTML = list.map(item => `
@@ -613,9 +617,10 @@ Return ONLY valid JSON: {"weekly_bias":"BULLISH/BEARISH/RANGE","pwh_pwl_sweep":"
 
     window.addEventListener('DOMContentLoaded', () => {
         const saved = localStorage.getItem('gemini_ict_key'); if (saved) document.getElementById('api-key').value = saved;
-        applyLanguageUI();
+        renderConcepts(ictConcepts);
         fetchLiveForexNews();
-        loadChart(currentTvSymbol);
+        refreshCanvasChart();
+        window.addEventListener('resize', () => { if (currentCandles.length) drawCanvasCandles(currentCandles); });
     });
 </script>
 </body>

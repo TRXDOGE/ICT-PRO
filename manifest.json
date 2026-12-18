@@ -1,9 +1,9 @@
 {
-  "name": "ICT \u0b9f\u0bbf\u0bb0\u0bc7\u0b9f\u0bbf\u0b99\u0bcd \u0bae\u0bbe\u0bb8\u0bcd\u0b9f\u0bb0\u0bcd 3D Pro v26",
+  "name": "ICT \u0b9f\u0bbf\u0bb0\u0bc7\u0b9f\u0bbf\u0b99\u0bcd \u0bae\u0bbe\u0bb8\u0bcd\u0b9f\u0bb0\u0bcd 3D Pro v27",
   "short_name": "ICT Master 3D",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#050814",
   "theme_color": "#050814",
-  "orientation": "any"
+  "orientation": "portrait"
 }
